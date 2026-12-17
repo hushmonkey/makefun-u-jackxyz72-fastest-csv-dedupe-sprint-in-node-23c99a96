@@ -1,9 +1,11 @@
-import { createReadStream, createWriteStream, readdirSync } from 'fs';
+import { createReadStream, createWriteStream, readdirSync, existsSync } from 'fs';
 import { join, basename } from 'path';
 import { createInterface } from 'readline';
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+
+if (!existsSync(inputDir)) process.exit(0);
 
 const file = readdirSync(inputDir).find(f => f.endsWith('.in'));
 if (!file) process.exit(0);
