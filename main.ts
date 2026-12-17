@@ -8,7 +8,7 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const file = readdirSync(inputDir).find(f => f.endsWith('.in'));
 if (!file) process.exit(0);
 
-const seen = new Set();
+const seen = new Set<string>();
 let header = true;
 
 const out = createWriteStream(join(outputDir, basename(file, '.in') + '.out'));
